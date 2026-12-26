@@ -1,0 +1,14 @@
+CREATE TABLE books (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(255) NOT NULL,
+    description TEXT,
+    condition VARCHAR(30) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    is_confirmed BOOLEAN NOT NULL DEFAULT FALSE,
+    library_id BIGINT NOT NULL REFERENCES libraries(id),
+    owner_id BIGINT REFERENCES users(id),
+    borrower_id BIGINT REFERENCES users(id),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)

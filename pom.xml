@@ -11,8 +11,8 @@
 	<groupId>com.estantelivre</groupId>
 	<artifactId>estante-livre</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>estante-livre</name>
+	<description>Collaborative community library management API</description>
 	<url/>
 	<licenses>
 		<license/>
