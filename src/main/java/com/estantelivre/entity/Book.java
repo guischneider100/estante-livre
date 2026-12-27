@@ -70,6 +70,18 @@ public class Book {
 
     protected Book() {}
 
+    public Book(String title, String author, String description, BookCondition condition, Library library) {
+        this.title = title;
+        this.author = author;
+        this.description = description;
+        this.condition = condition;
+        this.library = library;
+        this.status = BookStatus.AVAILABLE;
+        this.isConfirmed = false;
+        this.owner = null;
+        this.borrower = null;
+    }
+
     public Long getId() {
         return id;
     }

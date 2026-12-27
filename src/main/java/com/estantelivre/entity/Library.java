@@ -63,6 +63,20 @@ public class Library {
 
     protected Library() {}
 
+    public Library(String name, String qrCode, String street, String number, String complement, String neighborhood, String city, String state, String zipCode, BigDecimal latitude,BigDecimal longitude) {
+        this.name = name;
+        this.qrCode = qrCode;
+        this.street = street;
+        this.number = number;
+        this.complement = complement;
+        this.neighborhood = neighborhood;
+        this.city = city;
+        this.state = state;
+        this.zipCode = zipCode;
+        this.latitude = latitude;
+        this.longitude = longitude;
+    }
+
     public Long getId() {
         return id;
     }
