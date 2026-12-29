@@ -1,6 +1,10 @@
 package com.estantelivre.controller;
 
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,4 +31,15 @@ public class BookController {
         return ResponseEntity.ok(bookService.register(bookCreateRequest));
     }
 
+    @GetMapping
+    public ResponseEntity<List<BookResponse>> retrieveAll() {
+        return ResponseEntity.ok(bookService.retrieveAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<BookResponse> retrieveById(@PathVariable Long id) {
+        return ResponseEntity.ok(bookService.retrieveById(id));
+    }
+    
+    
 }

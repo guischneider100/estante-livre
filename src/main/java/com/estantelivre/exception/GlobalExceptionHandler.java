@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(LibraryNotFoundException.class)
-    public ResponseEntity<String> handleLibraryNotFound(LibraryNotFoundException exception) {
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<String> handleLibraryNotFound(ResourceNotFoundException exception) {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                              .body(exception.getMessage());

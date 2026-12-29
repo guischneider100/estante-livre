@@ -23,7 +23,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "transactions")
 public class Transaction {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -35,7 +35,7 @@ public class Transaction {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
-    
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private TransactionType type;
@@ -51,7 +51,7 @@ public class Transaction {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "destination_library_id")
     private Library destination;
-    
+
     @Enumerated(EnumType.STRING)
     @Column(name = "previous_book_status")
     private BookStatus previousBookStatus;
@@ -59,12 +59,25 @@ public class Transaction {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "previous_borrower_id")
     private User previousBorrower;
-    
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    protected Transaction() {}
+    protected Transaction() {
+    }
+
+    public Transaction(Book book, User user, TransactionType type, TransactionConfirmationStatus confirmationStatus,
+            Library origin, Library destination, BookStatus previousBookStatus, User previousBorrower) {
+        this.book = book;
+        this.user = user;
+        this.type = type;
+        this.confirmationStatus = confirmationStatus;
+        this.origin = origin;
+        this.destination = destination;
+        this.previousBookStatus = previousBookStatus;
+        this.previousBorrower = previousBorrower;
+    }
 
     public Long getId() {
         return id;
