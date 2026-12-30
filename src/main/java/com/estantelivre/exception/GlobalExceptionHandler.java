@@ -23,6 +23,20 @@ public class GlobalExceptionHandler {
                              .body(exception.getMessage());
     }
 
+    @ExceptionHandler(IncorrectLibraryLocationException.class)
+    public ResponseEntity<String> handleIncorrectLibraryLocation(IncorrectLibraryLocationException exception) {
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                             .body(exception.getMessage());
+    }
+
+    @ExceptionHandler(InvalidOperationException.class)
+    public ResponseEntity<String> handleInvalidOperation(InvalidOperationException exception) {
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                             .body(exception.getMessage());
+    }
+
     @ExceptionHandler(DataAccessException.class)
     public ResponseEntity<String> handleDatabasePersistenceError(DataAccessException exception) {
     
